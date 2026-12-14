@@ -1,0 +1,301 @@
+================================================================================
+                    SORVIA MARITIME FANTASY UNIVERSE
+                 COMPLETE PAGE-BY-PAGE EXPLANATION GUIDE
+================================================================================
+
+This document provides a comprehensive breakdown of every page, route, and 
+interactive feature built into the Sorvia web application. It is designed for 
+clients, authors, creative directors, and developers to understand the purpose, 
+user flow, and technical implementation of each section.
+
+--------------------------------------------------------------------------------
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. Global Architecture & Environment Configuration (.env)
+2. Homepage (/) — The 6-Section Cinematic Experience
+3. Interactive Maritime Atlas (/atlas) — Pelagic Cartography & Sounder
+4. Central Protagonist Dossier (/characters/protagonist) — Captain Cool
+5. The Trilogy Hub (/trilogy) — Three-Book Saga Overview & Reader
+6. Individual Book Deep Dive (/trilogy/[id]) — Volume Details & Narrative Arcs
+7. Lore & World-Building Encyclopedia (/lore) — Canonical Archive
+8. Exploration Hub (/explore) — The Digital Gateway
+9. About the Project (/about) — Worldbuilding Philosophy & Architecture
+10. Content Console (/admin) — Creator Portal
+
+================================================================================
+1. GLOBAL ARCHITECTURE & ENVIRONMENT CONFIGURATION (.env)
+================================================================================
+Purpose:
+Enables non-technical creators or clients to customize the core names of the 
+entire universe without touching a single line of React code.
+
+Configured in: .env or .env.local
+Source Engine: src/config/site.ts
+
+Key Variables:
+• NEXT_PUBLIC_UNIVERSE_NAME="Sorvia"
+  Dynamically changes the universe name across page titles, headlines, 
+  encyclopedia headers, atlas watermarks, and footer copyright notices.
+• NEXT_PUBLIC_PROTAGONIST_NAME="Captain Cool"
+  Dynamically changes the central character's name across navigation bars, 
+  hero badges, character dossiers, logbook quotes, and chapter excerpts.
+• NEXT_PUBLIC_VESSEL_NAME="The Zephyr's Wake"
+  Dynamically changes the flagship vessel name in the atlas tracks, ship 
+  lore, and narrative synopses.
+
+Technical Highlights:
+• 100% Static Site Generation (SSG) with zero backend or database dependency.
+• Fully responsive from 320px mobile screens to 1920px+ ultra-wide monitors.
+• Minimum 44x44px touch targets on all interactive buttons.
+
+================================================================================
+2. HOMEPAGE (/) — THE 6-SECTION CINEMATIC EXPERIENCE
+================================================================================
+URL: http://localhost:3000/
+Components: src/components/homepage/ & src/components/cinematic/
+
+Main Role:
+The flagship front door to the fantasy universe. Designed to read like a human-
+crafted literary introduction rather than a corporate landing page.
+
+Section 1: Hero — "A World Waiting to be Entered"
+• Artwork: High-contrast twilight ocean vista (hero-ocean-twilight.jpg).
+• Copy: "Beyond the known oceans lies Sorvia, a world of maritime adventure, 
+  forgotten mysteries that refuse to remain buried."
+• Primary Action: "Apply for Your Explorer Visa" (smooth scrolls to Section 5).
+• Secondary Action: "Discover Sorvia" (smooth scrolls to Section 2).
+
+Section 2: Meet Captain Cool
+• Role: Introduces the central protagonist of the trilogy without spoiling 
+  major plot twists.
+• Artwork: Portrait of Captain Cool on deck (protagonist-voyager.jpg).
+• Narrative: Communicates his unyielding curiosity, natural hydrographic instinct, 
+  and refusal to stay behind imperial sea-gates. Includes direct links to his 
+  full character dossier and his Book One journey.
+
+Section 3: Discover The Vessel — "The Zephyr's Wake"
+• Role: Introduces the iconic ship and its crucial role in the adventure.
+• Specifications: Carved from petrified sea-ironwood with copper hull plating 
+  that deflects magnetic anomalies near abyssal trenches; equipped with dual 
+  lateen rigging and acoustic sounders.
+
+Section 4: The Mystery — "The Riddle of the Singing Meridian"
+• Role: Introduces the central driving mystery of Book One.
+• Narrative: Submerged cyclopean monoliths 500 fathoms down that vibrate in 
+  harmony with ocean tides, confusing compass needles and drawing voyagers 
+  into waters that imperial navies declared dead.
+
+Section 5: Enter Sorvia — "Apply for Your Explorer Visa"
+• Role: Interactive digital registration experience.
+• Feature: Visitors type their explorer call sign and email to receive an 
+  immediate, client-side generated "Official Clearance Visa" certificate with 
+  a unique registry number (e.g. SRV-4821).
+
+Section 6: Read the Story — Book One Sample Reader & Store
+• Role: Offers a clean, pre-approved sample chapter and transparent purchase info.
+• Tab 1 (Sample Reader): Displays the complete prologue ("Beyond the Last 
+  Sea-Gate") in an elegant serif reader typography.
+• Tab 2 (Purchase Options): Clear pricing and format cards for Hardcover Edition, 
+  Collector's Clothbound Edition, and Digital Expeditioner.
+
+Universal Header & Footer:
+• CinematicNavbar: Sticky glassmorphism header with logo, section links, 
+  and a mobile hamburger drawer.
+• CinematicFooter: Deep-sea ocean footer with universe summary, quick links, 
+  voyage newsletter dispatch signup, and copyright.
+
+================================================================================
+3. INTERACTIVE MARITIME ATLAS (/atlas)
+================================================================================
+URL: http://localhost:3000/atlas
+Components: src/components/atlas/
+
+Main Role:
+The spatial anchor of the universe. In maritime fantasy, geography is the plot. 
+The Atlas turns abstract names into a physical, believable archipelago.
+
+Key Sub-Components:
+
+1. Interactive Pelagic Canvas (InteractiveAtlasMap.tsx)
+• Coordinate Space: Vector-based 0–100% normalized coordinate grid.
+• Controls: Drag-to-pan, touch drag, and zoom buttons (0.8x to 2.5x) with 
+  auto-centering on selected sectors.
+• Live Acoustic Sounding: Real-time latitude/longitude tracker displaying 
+  degrees and minutes as the user hovers or moves across the sea.
+• Three Layer Toggles:
+  - Bathymetry Depth Contours: Visual radial depth gradients.
+  - Sea Lanes: Patrolled imperial corridors and smuggler bypass routes.
+  - Zephyr Track: Captain Cool's historical voyage track in Book One.
+• 10 Canonical Sectors: Clickable markers with danger-rating pulse animations 
+  (Port Veridia, Citadel of Thalassor, Caelum-Vara, Siren Trench, etc.).
+
+2. Acoustic Sounder Inspector (AcousticSounderInspector.tsx)
+• Animated Fathom Depth Gauge: Dynamic visual sounding bar calibrated from 
+  shallow coral atolls (18 fathoms) to the Siren Hadal Trench (1,240 fathoms).
+• Lodestone Deviation: Shows how magnetic navigation needles react in that sector 
+  (e.g. "0° True Meridian" vs. "Lodestone needle spins freely").
+• Prevailing Current: Tidal flow speed in knots and drift names.
+• Captain's Survey Notes: Direct quotes from Captain Cool's field journals.
+• Canon Cross-Link: Direct button leading to the Lore dossier.
+
+3. Expedition Waypoint Player (ExpeditionWaypointPlayer.tsx)
+• Replays the 5 chronological legs of Captain Cool's Book One voyage.
+• Auto-Replay Engine: Automatically steps through waypoints with play, pause, 
+  previous, and next controls.
+• Live Telemetry: Shows ship speed (knots), compass bearing, and sounded depth.
+
+4. Quick-Jump Sector Directory
+• A scrollable list on the right column allowing mobile users to tap any sector 
+  directly without needing to manually pan the map canvas.
+
+================================================================================
+4. CENTRAL PROTAGONIST PROFILE (/characters/protagonist)
+================================================================================
+URL: http://localhost:3000/characters/protagonist
+Component: src/app/characters/protagonist/page.tsx
+
+Main Role:
+An exhaustive archival dossier for Captain Cool, presenting him as an independent 
+navigator rather than a generic fantasy chosen one.
+
+Key Features:
+• Atmospheric Hero Header: Full-bleed environmental portrait with subtle blue 
+  ambient backlighting and breadcrumb navigation.
+• Essential Vital Statistics: Origin (Port Veridia / Archipelagic Rim), Flagship 
+  (The Zephyr's Wake), Calling (The Singing Meridian), and Canon Status.
+• Four Core Character Traits: Deep hydrographic instincts, courage under pressure, 
+  loyalty to his crew, and refusal to treat imperial borders as the world's end.
+• Navigational Gear Showcase: Four physical instruments illustrated with descriptions:
+  - Brass Astrolabe of the Outer Meridian
+  - Resonating Acoustic Sea Horn
+  - Phosphor Deep-Line Sounder
+  - Waxed Vellum Sea-Journal
+• Three-Book Odyssey Snippets: Explains his narrative role across Book One, 
+  Book Two, and Book Three without revealing climactic twists.
+• Authentic Sea-Journal Excerpt: A realistic deck log entry detailing the transition 
+  from cobalt shelf water into bioluminescent turquoise swells.
+
+================================================================================
+5. THE NARRATIVE TRILOGY HUB (/trilogy)
+================================================================================
+URL: http://localhost:3000/trilogy
+Components: src/components/trilogy/ & src/app/trilogy/page.tsx
+
+Main Role:
+Presents the grand narrative arc of the three-book saga, showcasing individual 
+volumes, timeline progression, and excerpt previews.
+
+Key Features:
+• Cinematic Trilogy Banner: Atmospheric ocean vista setting the tone for the 
+  three-act odyssey.
+• Trilogy Book Cards:
+  - Book I: The Beginning — The Call of the Outer Seas
+  - Book II: The Conflict — The Fractured Meridian
+  - Book III: The Resolution — The Sovereign Horizon
+• Detailed Card Data: Volume label, status, narrative tagline, featured ships, 
+  and core thematic pillars.
+• Interactive Excerpt Modal (BookExcerptModal.tsx): Clicking "Read Sample Excerpt" 
+  opens a focused reading modal with prologue text and epigraphs.
+• Format Availability Grid: Highlights physical Hardcover, Collector's Edition, 
+  and Digital eBook offerings.
+
+================================================================================
+6. INDIVIDUAL BOOK DETAIL PAGE (/trilogy/[id])
+================================================================================
+URL: http://localhost:3000/trilogy/book-1
+Component: src/app/trilogy/[id]/page.tsx
+
+Main Role:
+A deep-dive volume dossier for a specific book in the trilogy, giving readers 
+rich contextual knowledge before reading.
+
+Key Features:
+• Pre-rendered static pages for book-1, book-2, and book-3.
+• Volume Synopsis & Central Themes.
+• Key Locations List: Anchorages and landmarks with geographic coordinates.
+• Featured Vessels & Factions: Naval presence and ship classes for this volume.
+• Chronological Narrative Arcs: 3 core story acts described cleanly.
+• Complete Opening Chapter Excerpt: Formatted for immersive reading.
+
+================================================================================
+7. LORE & WORLD-BUILDING ENCYCLOPEDIA (/lore)
+================================================================================
+URL: http://localhost:3000/lore
+Component: src/app/lore/page.tsx
+
+Main Role:
+The searchable database of verified canon records, connecting characters, 
+factions, vessels, locations, and sea monsters relationally.
+
+Key Features:
+• Real-Time Search Bar: Filter lore entries instantly by name or description.
+• Category Filter Chips: All, Characters, Vessels, Factions, Locations, 
+  Creatures, and Mythology.
+• Left Column Catalog: Interactive scrollable cards showing entity badges and tags.
+• Right Column Record Detail:
+  - Canonical Status badge (Confirmed Canon vs. Draft).
+  - High-resolution entity portrait or vessel artwork.
+  - Full lore narrative and historical background.
+  - Entity Characteristics Table: Key-value architectural or biographical traits.
+  - Linked Lore Connections: Shows relational graph ties (e.g., clicking 
+    "Captains / Helms → The Zephyr's Wake" immediately switches to the ship record).
+
+================================================================================
+8. EXPLORATION HUB (/explore)
+================================================================================
+URL: http://localhost:3000/explore
+Component: src/app/explore/page.tsx
+
+Main Role:
+The central gateway and sitemap index for new visitors, categorizing the site's 
+four primary avenues of exploration.
+
+Gateways:
+1. World Atlas & Cartography (/atlas): Deep soundings and sea lanes.
+2. Canonical Lore Encyclopedia (/lore): Factions, ships, and civilizations.
+3. The Narrative Trilogy (/trilogy): Three-book story arc.
+4. The Central Protagonist (/characters/protagonist): Captain Cool's dossier.
+
+================================================================================
+9. ABOUT THE PROJECT (/about)
+================================================================================
+URL: http://localhost:3000/about
+Component: src/app/about/page.tsx
+
+Main Role:
+Articulates the creative philosophy, world-building vision, and technical 
+foundations of the Sorvia Universe.
+
+Key Sections:
+• Narrative Vision: Explains why Sorvia moves away from traditional medieval 
+  forest fantasy toward the majesty and terror of uncharted oceanic horizons.
+• Three Core Architecture Principles:
+  1. Static-First Architecture: Zero-latency, highly optimized static export.
+  2. Creative Integrity: Clear separation between approved author canon and drafts.
+  3. Future Expandability: Shared relational IDs designed to scale into 3D maps, 
+     tabletop games, and multimedia adaptations.
+
+================================================================================
+10. CONTENT CONSOLE (/admin)
+================================================================================
+URL: http://localhost:3000/admin
+Component: src/app/admin/page.tsx
+
+Main Role:
+A clean administrative portal for worldbuilders, authors, and story architects 
+to review registered universe entities, canon validation states, and data models.
+
+Features:
+• Kept out of the public navigation bar for clean client-facing browsing.
+• Displays 8 structured data pillars: Kingdoms, Locations, Character Dossiers, 
+  Creatures, Legendary Ships, Ancient Civilizations, Timelines, and Books.
+
+================================================================================
+SUMMARY FOR CLIENT PRESENTATION
+================================================================================
+• Live Production Port: http://localhost:3000
+• Mobile Responsiveness: 100% verified from 320px to 1920px+
+• Zero Database/Backend Costs: 100% static Next.js export
+• Customization: Rename Universe or Protagonist anytime in .env
+================================================================================
+
