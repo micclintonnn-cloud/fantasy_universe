@@ -100,40 +100,40 @@ export default function AtlasPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col bg-[#071a2e] text-slate-100">
+    <main className="min-h-screen flex flex-col bg-lorvia-navy text-lorvia-parchment">
       <Navbar />
 
-      {/* Atlas Header & Reconnaissance Banner */}
-      <section className="pt-24 sm:pt-28 pb-6 sm:pb-8 bg-gradient-to-b from-[#0a2948] via-[#071e35] to-[#071a2e] border-b border-sky-400/20">
+      {/* Atlas Header */}
+      <section className="pt-24 sm:pt-28 pb-6 sm:pb-8 bg-gradient-to-b from-lorvia-navyLight/60 via-lorvia-navy to-lorvia-navy border-b border-lorvia-gold/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#38bdf8] mb-2 tracking-widest uppercase">
-                <Compass className="w-4 h-4 text-[#38bdf8] flex-shrink-0 animate-pulse" />
-                <span>ARCHIPELAGO CARTOGRAPHY &bull; HYDROGRAPHIC OFFICE</span>
+              <div className="flex items-center gap-2 text-xs font-mono text-lorvia-gold mb-2 tracking-widest uppercase">
+                <Compass className="w-4 h-4 text-lorvia-gold flex-shrink-0" />
+                <span>Interactive World Map &bull; Kingdom of {UNIVERSE_NAME}</span>
               </div>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight">
+              <h1 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-lorvia-parchment tracking-tight">
                 The {UNIVERSE_NAME} Maritime Atlas
               </h1>
-              <p className="text-sm sm:text-base text-[#BAE6FD]/80 mt-2 max-w-2xl font-light leading-relaxed">
-                Interactive pelagic chart of the Western Expanse. Track acoustic soundings, survey fortified anchorages, and retrace {PROTAGONIST_NAME}’s maiden voyage aboard <span className="text-[#38bdf8] font-medium">{VESSEL_NAME}</span>.
+              <p className="text-sm sm:text-base text-lorvia-parchment/80 mt-2 max-w-2xl font-light leading-relaxed">
+                Explore the charted seas of {UNIVERSE_NAME}. Inspect harbours, deep-sea trenches, and {PROTAGONIST_NAME}’s expedition route aboard <span className="text-lorvia-goldLight font-medium">{VESSEL_NAME}</span>.
               </p>
             </div>
 
             {/* Cartographic Metrics Bar */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-[#071a2e]/90 p-3 sm:p-4 rounded-xl border border-sky-400/25 shadow-lg">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-lorvia-navyDeep/90 p-3 sm:p-4 rounded-xl border border-lorvia-gold/30 shadow-lg">
               <div className="text-center px-1 sm:px-3">
-                <span className="text-[10px] font-mono text-[#BAE6FD]/70 uppercase block">Locations</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-white">10 Sectors</span>
+                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Locations</span>
+                <span className="text-base sm:text-xl font-bold font-mono text-white">10</span>
               </div>
               <div className="text-center px-1 sm:px-3 border-x border-white/10">
-                <span className="text-[10px] font-mono text-[#BAE6FD]/70 uppercase block">Sea-Lanes</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-[#38bdf8]">5 Routes</span>
+                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Sea Routes</span>
+                <span className="text-base sm:text-xl font-bold font-mono text-lorvia-gold">5</span>
               </div>
               <div className="text-center px-1 sm:px-3">
-                <span className="text-[10px] font-mono text-[#BAE6FD]/70 uppercase block">Max Depth</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-cyan-300">1,240 Fth</span>
+                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Max Depth</span>
+                <span className="text-base sm:text-xl font-bold font-mono text-lorvia-stormlight">1,240 Fth</span>
               </div>
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function AtlasPage() {
                   onChange={(e) => setShowExpedition(e.target.checked)}
                   className="rounded border-sky-400/30 bg-[#071a2e] text-[#38bdf8] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
                 />
-                <span className="text-amber-300 font-medium">Zephyr Track</span>
+                <span className="text-lorvia-goldLight font-medium">{VESSEL_NAME} Route</span>
               </label>
             </div>
 
@@ -338,8 +338,8 @@ export default function AtlasPage() {
               </Link>
 
               <Link
-                href="/explore"
-                className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#071a2e] text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-lg shadow-sky-500/25 min-h-[44px]"
+                href="/#visa-to-lorvia"
+                className="btn-cinematic-primary w-full sm:w-auto gap-2"
               >
                 <span>Apply for Explorer Visa</span>
                 <ArrowRight className="w-4 h-4" />

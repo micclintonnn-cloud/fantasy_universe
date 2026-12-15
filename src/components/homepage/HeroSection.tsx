@@ -2,75 +2,118 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ArrowRight, ArrowDown } from 'lucide-react';
-import { UNIVERSE_NAME } from '@/config/site';
+import Link from 'next/link';
+import { ArrowRight, ArrowDown, Compass, BookOpen, Sparkles, Users, Waves } from 'lucide-react';
+import { UNIVERSE_NAME, SITE_CONFIG } from '@/config/site';
+import { CinematicReveal } from '@/components/cinematic/CinematicReveal';
+
+const FIVE_PILLARS = [
+  { label: 'Exploration', icon: Compass },
+  { label: 'History', icon: BookOpen },
+  { label: 'Mystery', icon: Sparkles },
+  { label: 'Friendship', icon: Users },
+  { label: 'A Higher Purpose', icon: Waves },
+];
 
 export const HeroSection: React.FC = () => {
   return (
-    <section className="relative min-h-[90vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden bg-[#071a2e]">
-      {/* Background artwork */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative min-h-[94vh] flex items-center justify-center overflow-hidden bg-lorvia-navyDeep">
+      {/* Background artwork with slow Ken Burns motion & atmospheric vignette */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
         <Image
           src="/images/hero-ocean-twilight.jpg"
-          alt={`${UNIVERSE_NAME} Twilight Ocean`}
+          alt={`The Kingdom of ${UNIVERSE_NAME} — Dawnreach Harbour`}
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center scale-105 transition-transform duration-1000"
+          className="object-cover object-center opacity-55 animate-ken-burns"
         />
-        {/* Soft atmospheric gradients for contrast and readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071a2e]/75 via-[#071a2e]/45 to-[#071a2e]" />
-        <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-[#071a2e]/80" />
+        {/* Filmic Vignette & Horizon Glow */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-lorvia-navyDeep/85 via-lorvia-navy/55 to-lorvia-navy"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-radial-gradient from-lorvia-gold/15 via-lorvia-stormlight/5 to-transparent blur-3xl animate-beacon-pulse pointer-events-none"
+        />
       </div>
 
       {/* Main Hero Container */}
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24 sm:pt-28 pb-16 flex flex-col items-center">
-        
-        {/* Simple, understated tag */}
-        <p className="text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.25em] uppercase text-[#38bdf8] font-medium mb-4 sm:mb-6">
-          An Original Maritime Fantasy
-        </p>
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-28 pb-16 flex flex-col items-center">
+        <CinematicReveal delayMs={40}>
+          <p className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-lorvia-navyDeep/75 border border-lorvia-gold/35 backdrop-blur-md font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-lorvia-gold mb-5 shadow-gold-glow">
+            <span>The Kingdom of {UNIVERSE_NAME}</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>{SITE_CONFIG.taglines.secondary}</span>
+          </p>
+        </CinematicReveal>
 
-        {/* Exact Headline */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-[#F0F9FF] leading-[1.12] mb-5 sm:mb-6 break-words max-w-3xl">
-          A World Waiting to be Entered
-        </h1>
+        <CinematicReveal delayMs={140}>
+          <h1 className="font-cinzel text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wide text-lorvia-parchment leading-[1.08] mb-4 drop-shadow-[0_6px_28px_rgba(7,24,40,0.85)]">
+            Visa to {UNIVERSE_NAME}
+          </h1>
+        </CinematicReveal>
 
-        {/* Exact Supporting Text */}
-        <p className="max-w-2xl text-base sm:text-lg md:text-xl text-[#BAE6FD]/90 font-light leading-relaxed mb-8 sm:mb-10">
-          Beyond the known oceans lies {UNIVERSE_NAME}, a world of maritime adventure, forgotten mysteries that refuse to remain buried.
-        </p>
+        <CinematicReveal delayMs={230}>
+          <p className="font-serif italic text-xl sm:text-3xl text-lorvia-goldLight mb-5">
+            {SITE_CONFIG.taglines.primary}
+          </p>
+        </CinematicReveal>
 
-        {/* Exact Buttons */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
+        <CinematicReveal delayMs={310}>
+          <p className="max-w-2xl text-sm sm:text-base lg:text-lg text-lorvia-parchment/90 font-light leading-relaxed mb-9">
+            Step into the world of {UNIVERSE_NAME} — a maritime fantasy of explorers, ancient secrets,
+            and a world shaped by connection. Apply for your free fictional Explorer Visa preview and
+            arrive at {SITE_CONFIG.harbourName}.
+          </p>
+        </CinematicReveal>
+
+        {/* Primary & Secondary CTAs */}
+        <CinematicReveal delayMs={390} className="w-full sm:w-auto mb-12">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 w-full sm:w-auto">
+            <a href="#visa-to-lorvia" className="btn-cinematic-primary w-full sm:w-auto">
+              Apply for Your Explorer Visa
+            </a>
+
+            <Link href="/dawnreach-harbour" className="btn-cinematic-secondary w-full sm:w-auto gap-2">
+              <span>Discover {SITE_CONFIG.harbourName}</span>
+              <ArrowRight className="w-4 h-4 text-lorvia-gold" />
+            </Link>
+          </div>
+        </CinematicReveal>
+
+        {/* Five Pillars Strip (Image_011) */}
+        <CinematicReveal delayMs={470} className="w-full max-w-3xl">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-6 border-t border-lorvia-gold/25">
+            {FIVE_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.label}
+                  className="lorvia-card lorvia-card-interactive flex flex-col items-center justify-center gap-1.5 px-3 py-3 rounded-xl text-lorvia-parchment/90"
+                >
+                  <Icon className="w-4 h-4 text-lorvia-gold" />
+                  <span className="text-[11px] font-medium tracking-wide">{pillar.label}</span>
+                </div>
+              );
+            })}
+          </div>
+        </CinematicReveal>
+
+        {/* Scroll cue */}
+        <div className="mt-10">
           <a
-            href="#explorer-visa"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 min-h-[44px] rounded-xl bg-[#38bdf8] hover:bg-[#7dd3fc] text-[#071a2e] font-semibold text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-lg shadow-sky-500/20 text-center flex items-center justify-center"
+            href="#meet-rilo"
+            className="min-h-[44px] text-xs text-lorvia-stormlight/80 hover:text-lorvia-goldLight transition-colors inline-flex flex-col items-center justify-center gap-1.5"
+            aria-label="Scroll to Meet Rilo"
           >
-            Apply for Your Explorer Visa
-          </a>
-          
-          <a
-            href="#meet-captain-cool"
-            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 min-h-[44px] rounded-xl border border-sky-400/30 hover:border-[#38bdf8] bg-[#071a2e]/70 hover:bg-[#071a2e]/90 text-[#F0F9FF] text-xs sm:text-sm tracking-wide transition-all duration-200 backdrop-blur-sm text-center flex items-center justify-center gap-2"
-          >
-            <span>Discover {UNIVERSE_NAME}</span>
-            <ArrowRight className="w-4 h-4 text-[#38bdf8]" />
+            <span className="tracking-widest uppercase text-[10px] font-mono">
+              Explore the Universe
+            </span>
+            <ArrowDown className="w-4 h-4 animate-bounce text-lorvia-gold" />
           </a>
         </div>
-
-        {/* Subtle scroll cue */}
-        <div className="mt-12 sm:mt-16">
-          <a
-            href="#meet-captain-cool"
-            className="min-h-[44px] text-xs text-[#BAE6FD]/60 hover:text-[#38bdf8] transition-colors inline-flex flex-col items-center justify-center gap-1.5 group"
-            aria-label="Scroll to Section 2"
-          >
-            <span className="tracking-widest uppercase text-[10px]">Scroll to Explore</span>
-            <ArrowDown className="w-4 h-4 animate-bounce text-[#38bdf8]/80 group-hover:text-[#38bdf8]" />
-          </a>
-        </div>
-
       </div>
     </section>
   );

@@ -1,21 +1,51 @@
 import type { Metadata, Viewport } from 'next';
+import { Cinzel, Cormorant_Garamond, Montserrat, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
-import { UNIVERSE_NAME } from '@/config/site';
+import { UNIVERSE_NAME, SITE_CONFIG } from '@/config/site';
+import { CookieConsentBanner } from '@/components/legal/CookieConsentBanner';
+import { ScrollProgressBeacon } from '@/components/cinematic/ScrollProgressBeacon';
+
+const cinzel = Cinzel({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-cinzel',
+  display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-montserrat',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
-  title: `${UNIVERSE_NAME} — An Original Maritime Fantasy Universe`,
-  description:
-    `Beyond the horizon lies a world unforgotten. Explore uncharted oceans, kingdoms, mysterious islands, ancient civilizations, legendary ships, and the narrative trilogy of ${UNIVERSE_NAME}.`,
+  title: `${UNIVERSE_NAME} — A Maritime Fantasy Universe | ${SITE_CONFIG.taglines.secondary}`,
+  description: `Your journey begins here. Explore the Kingdom of ${UNIVERSE_NAME}, meet ${SITE_CONFIG.protagonistName} aboard ${SITE_CONFIG.vesselName}, arrive at ${SITE_CONFIG.harbourName}, and preview your fictional Explorer Visa.`,
   keywords: [
     UNIVERSE_NAME,
+    'Visa to Lorvia',
+    'Dawnreach Harbour',
     'Maritime Fantasy',
-    'Fantasy Worldbuilding',
-    'Interactive World Atlas',
-    'Lore Encyclopedia',
-    'Fantasy Fiction',
-    'Bioluminescent Oceans',
+    'The Darkening of the Stormlight Beacon',
+    'L. R. Roy',
+    'Lorvia Explorers Guild',
   ],
-  authors: [{ name: `${UNIVERSE_NAME} World-Building Team` }],
 };
 
 export const viewport: Viewport = {
@@ -29,17 +59,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="min-h-screen bg-sorvia-abyss text-sorvia-pearl antialiased selection:bg-sorvia-cyan selection:text-sorvia-deep font-sans">
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${cinzel.variable} ${cormorant.variable} ${montserrat.variable} ${ibmPlexMono.variable}`}
+    >
+      <body className="min-h-screen bg-lorvia-navy text-lorvia-parchment antialiased selection:bg-lorvia-gold selection:text-lorvia-navy font-sans">
+        <ScrollProgressBeacon />
         {children}
+        <CookieConsentBanner />
       </body>
     </html>
   );

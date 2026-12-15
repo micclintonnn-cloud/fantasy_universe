@@ -1,20 +1,21 @@
 /**
- * Privacy-First Measurement & Event Tracking for Sorvia
+ * Privacy-First Measurement & Event Tracking for Lorvia
  *
- * Requirements:
- * - Distinguish purchase-link clicks from verified sales.
- * - Zero personal data (emails, names) in telemetry payloads.
- * - Works offline & statically without throwing exceptions.
- * - Ready for integration with Cloudflare Web Analytics or custom serverless ingest.
+ * Aligned with Cookie & Analytics Notice (Data 2.txt):
+ * - Essential storage only by default.
+ * - Optional analytics events only fire when the visitor has opted in.
+ * - Zero personal data (emails, names, phone) in telemetry payloads.
  */
 
 export type AnalyticsEventType =
   | 'page_view'
   | 'visa_applied'
+  | 'visa_exported'
   | 'sample_read_opened'
   | 'sample_scroll_depth'
   | 'purchase_link_clicked'
   | 'atlas_marker_inspected'
+  | 'atlas_waypoint_scrubbed'
   | 'lore_entry_viewed'
   | 'newsletter_subscribed';
 
@@ -24,15 +25,37 @@ export interface AnalyticsEvent {
   timestamp: number;
 }
 
-class SorviaAnalyticsTracker {
+export const COOKIE_CONSENT_STORAGE_KEY = 'lorvia_cookie_preferences_v1';
+
+export interface CookiePreferences {
+  essential: true;
+  optionalAnalytics: boolean;
+  updatedAt: string;
+}
+
+class LorviaAnalyticsTracker {
   private eventsLog: AnalyticsEvent[] = [];
 
-  /**
-   * Track custom user interaction
-   * Ensures no personal data (PII) is included in properties
-   */
-  public track(event: AnalyticsEventType, properties: Record<string, string | number | boolean> = {}): void {
-    // Sanitize any accidental sensitive keys
+  public isOptionalAnalyticsEnabled(): boolean {
+    if (typeof window === 'undefined') return false;
+    try {
+      const raw = window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw) as Partial<CookiePreferences>;
+      return parsed.optionalAnalytics === true;
+    } catch {
+      return false;
+    }
+  }
+
+  public track(
+    event: AnalyticsEventType,
+    properties: Record<string, string | number | boolean> = {}
+  ): void {
+    if (!this.isOptionalAnalyticsEnabled()) {
+      return;
+    }
+
     const sanitizedProps = { ...properties };
     delete sanitizedProps['email'];
     delete sanitizedProps['name'];
@@ -46,23 +69,13 @@ class SorviaAnalyticsTracker {
 
     this.eventsLog.push(payload);
 
-    if (process.env.NODE_ENV !== 'production') {
-      console.log(`[Sorvia Analytics Event: ${event}]`, sanitizedProps);
-    }
-
-    // In browser, dispatch custom DOM event for decoupled integrations
     if (typeof window !== 'undefined') {
       window.dispatchEvent(
-        new CustomEvent('sorvia:telemetry', { detail: payload })
+        new CustomEvent('lorvia:telemetry', { detail: payload })
       );
     }
   }
 
-  /**
-   * Specifically track when an outbound or internal purchase link is clicked.
-   * NOTE: As defined in requirements, this records INTENT TO PURCHASE only,
-   * NOT a verified sale.
-   */
   public trackPurchaseClick(platform: string, itemSku: string): void {
     this.track('purchase_link_clicked', {
       platform,
@@ -72,9 +85,6 @@ class SorviaAnalyticsTracker {
     });
   }
 
-  /**
-   * Track sample chapter engagement depth
-   */
   public trackSampleEngagement(percent: number, readingTimeSeconds: number): void {
     this.track('sample_scroll_depth', {
       depth_percent: percent,
@@ -82,13 +92,10 @@ class SorviaAnalyticsTracker {
     });
   }
 
-  /**
-   * Track explorer visa application without logging personal contact info
-   */
-  public trackVisaApplication(explorerArchetype: string): void {
+  public trackVisaApplication(mode: 'preview' | 'live'): void {
     this.track('visa_applied', {
-      archetype: explorerArchetype,
-      status: 'provisional_recorded',
+      mode,
+      status: mode === 'preview' ? 'v105_preview_only' : 'recorded',
     });
   }
 
@@ -97,5 +104,4 @@ class SorviaAnalyticsTracker {
   }
 }
 
-export const analytics = new SorviaAnalyticsTracker();
-
+export const analytics = new LorviaAnalyticsTracker();

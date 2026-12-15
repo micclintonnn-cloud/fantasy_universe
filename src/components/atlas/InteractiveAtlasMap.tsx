@@ -137,15 +137,15 @@ export const InteractiveAtlasMap: React.FC<InteractiveAtlasMapProps> = ({
       {/* Map Header Controls Bar */}
       <div className="flex flex-wrap items-center justify-between p-3 sm:p-4 border-b border-sky-400/20 bg-[#0a2948]/95 z-20 gap-3">
         
-        {/* Real-Time Nautical Coordinates */}
-        <div className="flex items-center gap-3 text-xs font-mono text-[#38bdf8]">
+        {/* Nautical Coordinates */}
+        <div className="flex items-center gap-3 text-xs font-mono text-lorvia-gold">
           <div className="flex items-center gap-1.5">
-            <Crosshair className="w-3.5 h-3.5 text-[#38bdf8] animate-pulse" />
-            <span className="hidden xs:inline">SOUNDING:</span>
+            <Crosshair className="w-3.5 h-3.5 text-lorvia-gold" />
+            <span className="hidden xs:inline">COORDINATES:</span>
             <span className="text-white font-semibold">{cursorCoords.lat}, {cursorCoords.lon}</span>
           </div>
-          <span className="text-sky-400/40 hidden sm:inline">&bull;</span>
-          <span className="text-[#BAE6FD]/70 hidden sm:inline">WESTERN ARCHIPELAGO SECTOR</span>
+          <span className="text-lorvia-gold/40 hidden sm:inline">&bull;</span>
+          <span className="text-lorvia-parchment/75 hidden sm:inline">Lorvia Sea Chart</span>
         </div>
 
         {/* Zoom & Canvas Tool Buttons */}
@@ -236,35 +236,32 @@ export const InteractiveAtlasMap: React.FC<InteractiveAtlasMapProps> = ({
             {/* Layer A: Bathymetry Depth Zones & Oceanic Trenches */}
             {showBathymetry && (
               <g className="bathymetry-layer transition-opacity duration-300">
-                {/* Shallow Coral Shelf (0 - 50 Fathoms) */}
-                <ellipse cx="48" cy="50" rx="26" ry="18" fill="#0f4577" opacity="0.35" stroke="#38bdf8" strokeWidth="0.2" strokeDasharray="1 1" />
-                <text x="48" y="40" fill="#7dd3fc" fontSize="1.8" fontFamily="monospace" textAnchor="middle" opacity="0.6">
-                  VERIDIA REEF SHELF [20 - 45 FATHOMS]
+                {/* Shallow Coral Shelf */}
+                <ellipse cx="48" cy="50" rx="26" ry="18" fill="#175B61" opacity="0.28" stroke="#79B8D1" strokeWidth="0.2" strokeDasharray="1 1" />
+
+                {/* Northern Deep */}
+                <ellipse cx="30" cy="24" rx="16" ry="10" fill="#0B2339" opacity="0.45" stroke="#79B8D1" strokeWidth="0.2" />
+
+                {/* Southern Swell Basin */}
+                <ellipse cx="65" cy="78" rx="18" ry="12" fill="#071828" opacity="0.55" stroke="#175B61" strokeWidth="0.25" />
+
+                {/* The Siren Hadal Trench */}
+                <ellipse cx="25" cy="72" rx="14" ry="8" fill="url(#trench-depth-gradient)" stroke="#79B8D1" strokeWidth="0.35" strokeDasharray="1.5 1.5" />
+                <text x="25" y="73" fill="#79B8D1" fontSize="1.6" fontFamily="monospace" textAnchor="middle" opacity="0.85">
+                  SIREN TRENCH
                 </text>
 
-                {/* Northern Deep (200 Fathoms) */}
-                <ellipse cx="30" cy="24" rx="16" ry="10" fill="#092849" opacity="0.4" stroke="#0ea5e9" strokeWidth="0.2" />
-
-                {/* Southern Swell Basin (400 Fathoms) */}
-                <ellipse cx="65" cy="78" rx="18" ry="12" fill="#061d36" opacity="0.5" stroke="#0284c7" strokeWidth="0.25" />
-
-                {/* The Siren Hadal Trench (1,240 Fathoms) */}
-                <ellipse cx="25" cy="72" rx="14" ry="8" fill="url(#trench-depth-gradient)" stroke="#38bdf8" strokeWidth="0.4" strokeDasharray="1.5 1.5" />
-                <text x="25" y="73" fill="#38bdf8" fontSize="1.9" fontFamily="monospace" textAnchor="middle" fontWeight="bold">
-                  SIREN HADAL TRENCH: 1240 FATHOMS
-                </text>
-
-                {/* The Singing Meridian Pelagic Rift (890 Fathoms) */}
+                {/* The Singing Meridian Pelagic Rift */}
                 <path
                   d="M 12 75 Q 16 82 22 92"
                   fill="none"
-                  stroke="#32E6E0"
-                  strokeWidth="0.8"
+                  stroke="#C6A15B"
+                  strokeWidth="0.6"
                   strokeDasharray="2 1"
-                  opacity="0.8"
+                  opacity="0.75"
                 />
-                <text x="18" y="89" fill="#32E6E0" fontSize="1.7" fontFamily="monospace" textAnchor="middle">
-                  OUTER SINGING RIFT [890 FATHOMS]
+                <text x="18" y="89" fill="#C6A15B" fontSize="1.5" fontFamily="monospace" textAnchor="middle" opacity="0.85">
+                  SINGING RIFT
                 </text>
               </g>
             )}

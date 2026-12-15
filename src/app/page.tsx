@@ -10,35 +10,20 @@ import { CinematicFooter } from '@/components/cinematic/CinematicFooter';
 import { UNIVERSE_NAME, PROTAGONIST_NAME, VESSEL_NAME } from '@/config/site';
 
 export const metadata = {
-  title: `${UNIVERSE_NAME.toUpperCase()} — A World Waiting to be Entered`,
-  description: `Beyond the known oceans lies ${UNIVERSE_NAME}, a world of maritime adventure, forgotten mysteries that refuse to remain buried. Starring ${PROTAGONIST_NAME} aboard ${VESSEL_NAME}.`,
+  title: `${UNIVERSE_NAME} — Visa to ${UNIVERSE_NAME} | Leave Better Horizons`,
+  description: `Discover the Kingdom of ${UNIVERSE_NAME}, meet ${PROTAGONIST_NAME} aboard ${VESSEL_NAME}, arrive at Dawnreach Harbour, and preview your fictional Explorer Visa.`,
 };
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col bg-transparent text-[#F0F9FF] selection:bg-[#38bdf8]/25 selection:text-[#38bdf8]">
-      {/* Universal Cinematic Header Navigation */}
+    <main className="min-h-screen flex flex-col bg-transparent text-lorvia-parchment">
       <CinematicNavbar />
-
-      {/* Section 1: Hero — A World Waiting to be Entered */}
       <HeroSection />
-
-      {/* Section 2: (Meet) — Meet Captain Cool */}
       <MeetCaptainCoolSection />
-
-      {/* Section 3: (Discover the ..) — Discover The Zephyr's Wake */}
       <DiscoverVesselSection />
-
-      {/* Section 4: (The Mystery) — The Riddle of the Singing Meridian */}
       <TheMysterySection />
-
-      {/* Section 5: (Enter Sorvia) — Apply for Your Explorer Visa */}
       <ExplorerVisaSection />
-
-      {/* Section 6: Read the story — Pre-Approved Sample & Clean Purchase Information */}
       <ReadTheStorySection />
-
-      {/* Universal Cinematic Footer */}
       <CinematicFooter />
     </main>
   );

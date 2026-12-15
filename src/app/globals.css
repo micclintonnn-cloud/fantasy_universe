@@ -2,56 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
-
 :root {
-  --color-abyss-black: #071a2e;
-  --color-deep-ocean: #0a2948;
-  --color-midnight-navy: #0d365e;
-  --color-ocean-blue: #134a78;
-  --color-sky-blue: #38bdf8;
-  --color-bioluminescent-cyan: #32E6E0;
-  --color-mystic-teal: #13B8A6;
-  --color-celestial-blue: #38bdf8;
-  --color-pearl-white: #F0F9FF;
-  --color-mist-silver: #BAE6FD;
-
-  --font-bricolage: 'Bricolage Grotesque', sans-serif;
-  --font-cinzel: 'Bricolage Grotesque', sans-serif;
-  --font-cormorant: 'Bricolage Grotesque', sans-serif;
-  --font-inter: 'Bricolage Grotesque', sans-serif;
-
+  --lorvia-navy: #0B2339;
+  --lorvia-navy-deep: #071828;
+  --lorvia-gold: #C6A15B;
+  --lorvia-parchment: #EDE2C8;
+  --lorvia-stormlight: #79B8D1;
+  --lorvia-teal: #175B61;
+  --lorvia-charcoal: #293238;
   color-scheme: dark;
-}
-
-*,
-*::before,
-*::after {
-  font-family: 'Bricolage Grotesque', sans-serif;
 }
 
 html,
 body {
-  background-color: #071a2e;
-  color: #F0F9FF;
-  font-family: 'Bricolage Grotesque', sans-serif !important;
+  background-color: #0B2339;
+  color: #EDE2C8;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.28) 0%, transparent 60%),
-    radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.20) 0%, transparent 45%),
-    radial-gradient(circle at 15% 65%, rgba(50, 230, 224, 0.16) 0%, transparent 50%),
-    radial-gradient(circle at 50% 100%, rgba(56, 189, 248, 0.22) 0%, transparent 60%),
-    linear-gradient(180deg, #071a2e 0%, #0a2948 25%, #0c3358 50%, #092642 75%, #071a2e 100%);
+    radial-gradient(circle at 50% 0%, rgba(121, 184, 209, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 85% 25%, rgba(23, 91, 97, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 15% 75%, rgba(198, 161, 91, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #0B2339 0%, #091D30 50%, #071828 100%);
   background-attachment: fixed;
-}
-
-/* Typography Utility Classes */
-.font-cinzel,
-.font-editorial,
-.font-sans,
-.font-serif,
-.font-bricolage {
-  font-family: 'Bricolage Grotesque', sans-serif !important;
 }
 
 /* Custom Scrollbar */
@@ -61,116 +33,164 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #071a2e;
+  background: #071828;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0d365e;
+  background: #175B61;
   border-radius: 3px;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(198, 161, 91, 0.3);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #C6A15B;
 }
 
-/* Cinematic Primary Button */
+/* Cinematic Keyframes (GPU-composited transform/opacity only) */
+@keyframes cinematicKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes beaconPulse {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: cinematicKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-beacon-pulse {
+  animation: beaconPulse 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Lorvia Primary Gold Button with Subtle Light Sweep */
 .btn-cinematic-primary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: linear-gradient(135deg, #32E6E0 0%, #13B8A6 100%);
-  color: #050B12;
-  font-family: 'Bricolage Grotesque', sans-serif;
+  background: linear-gradient(135deg, #C6A15B 0%, #DEC083 55%, #C6A15B 100%);
+  color: #0B2339;
+  font-family: var(--font-montserrat), sans-serif;
   font-weight: 700;
   font-size: 0.8125rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.875rem 1.75rem;
-  border-radius: 4px;
-  border: 1px solid #6df2ed;
-  box-shadow: 0 0 25px rgba(50, 230, 224, 0.35);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 8px;
+  border: 1px solid #DEC083;
+  box-shadow: 0 4px 20px rgba(198, 161, 91, 0.28);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
   overflow: hidden;
   max-width: 100%;
   text-align: center;
 }
 
-@media (max-width: 640px) {
-  .btn-cinematic-primary {
-    padding: 0.75rem 1.25rem;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
-  }
+.btn-cinematic-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-cinematic-primary:hover::after {
+  transform: translate3d(120%, 0, 0);
 }
 
 .btn-cinematic-primary:hover {
-  background: linear-gradient(135deg, #6df2ed 0%, #32E6E0 100%);
-  box-shadow: 0 0 35px rgba(50, 230, 224, 0.6);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, #DEC083 0%, #EDE2C8 100%);
+  box-shadow: 0 8px 30px rgba(198, 161, 91, 0.48);
+  transform: translate3d(0, -2px, 0);
 }
 
-/* Cinematic Ghost / Secondary Button */
+.btn-cinematic-primary:focus-visible {
+  outline: 2px solid #79B8D1;
+  outline-offset: 2px;
+}
+
+/* Lorvia Secondary Button */
 .btn-cinematic-secondary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: rgba(8, 19, 33, 0.6);
-  color: #EAF7F5;
-  font-family: 'Bricolage Grotesque', sans-serif;
+  background: rgba(11, 35, 57, 0.78);
+  color: #EDE2C8;
+  font-family: var(--font-montserrat), sans-serif;
   font-weight: 600;
   font-size: 0.8125rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 0.875rem 1.75rem;
-  border-radius: 4px;
-  border: 1px solid rgba(50, 230, 224, 0.35);
-  backdrop-filter: blur(12px);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 8px;
+  border: 1px solid rgba(198, 161, 91, 0.45);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
   max-width: 100%;
   text-align: center;
 }
 
-@media (max-width: 640px) {
-  .btn-cinematic-secondary {
-    padding: 0.75rem 1.25rem;
-    letter-spacing: 0.1em;
-    font-size: 0.75rem;
-  }
-}
-
 .btn-cinematic-secondary:hover {
-  background: rgba(50, 230, 224, 0.12);
-  border-color: #32E6E0;
-  color: #32E6E0;
-  box-shadow: 0 0 25px rgba(50, 230, 224, 0.25);
-  transform: translateY(-2px);
-}
-
-/* Cinematic Vignette Overlays (Matching Atmospheric Sky Blue) */
-.overlay-vignette {
-  background: radial-gradient(ellipse at center, transparent 35%, rgba(7, 26, 46, 0.75) 85%, #071a2e 100%);
-}
-
-.overlay-hero-bottom {
-  background: linear-gradient(180deg, transparent 40%, rgba(7, 26, 46, 0.7) 75%, #071a2e 100%);
-}
-
-.overlay-hero-top {
-  background: linear-gradient(180deg, rgba(7, 26, 46, 0.85) 0%, rgba(7, 26, 46, 0.4) 60%, transparent 100%);
+  background: rgba(23, 91, 97, 0.5);
+  border-color: #C6A15B;
+  color: #DEC083;
+  transform: translate3d(0, -2px, 0);
 }
 
 /* Card & Surface Utilities */
 .sorvia-card,
-.parchment-card {
-  background: rgba(10, 41, 72, 0.8);
-  border: 1px solid rgba(56, 189, 248, 0.25);
+.lorvia-card {
+  background: linear-gradient(155deg, rgba(18, 49, 77, 0.72) 0%, rgba(7, 24, 40, 0.90) 100%);
+  border: 1px solid rgba(198, 161, 91, 0.24);
   backdrop-filter: blur(12px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 100%;
+}
+
+.lorvia-card-interactive:hover {
+  border-color: rgba(198, 161, 91, 0.52);
+  box-shadow: 0 18px 42px -12px rgba(5, 16, 28, 0.9), 0 0 24px rgba(198, 161, 91, 0.12);
+  transform: translate3d(0, -3px, 0);
+}
+
+.parchment-card {
+  background: #EDE2C8;
+  color: #293238;
+  border: 1px solid #C6A15B;
 }
 
 .btn-cyan {
@@ -178,8 +198,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: #38bdf8;
-  color: #071a2e;
+  background: #C6A15B;
+  color: #0B2339;
   font-weight: 700;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -188,52 +208,29 @@ body {
 }
 
 .btn-cyan:hover {
-  background: #7dd3fc;
+  background: #DEC083;
 }
 
-.btn-brass {
-  background: #38bdf8;
-  color: #071a2e;
-  font-weight: 700;
-  border-radius: 9999px;
-  transition: all 0.2s ease;
-}
-
-.btn-brass-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #BAE6FD;
-  background: rgba(7, 26, 46, 0.8);
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  max-width: 100%;
-}
-
-.btn-brass-outline:hover {
-  border-color: #38bdf8;
-  color: #ffffff;
-}
-
-/* Responsive Image and Container Safeguards */
-img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Prevent text overflow across all screens */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-blockquote,
-span,
-a {
-  overflow-wrap: break-word;
-  word-wrap: break-word;
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-ken-burns,
+  .animate-beacon-pulse,
+  .animate-page-enter,
+  .animate-bounce {
+    animation: none !important;
+    transform: none !important;
+  }
+  .btn-cinematic-primary::after {
+    display: none !important;
+  }
+  .btn-cinematic-primary,
+  .btn-cinematic-secondary,
+  .lorvia-card,
+  .lorvia-card-interactive {
+    transition: none !important;
+    transform: none !important;
+  }
 }

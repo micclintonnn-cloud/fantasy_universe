@@ -94,6 +94,7 @@ export interface MaritimeRoute {
   status: 'Patrolled' | 'Storm-tossed' | 'Pirate-infested' | 'Lost' | 'Expedition Track';
   distance_leagues: number;
   category?: 'trade' | 'smuggler' | 'expedition' | 'patrolled';
+  shipName?: string;
   description?: string;
   captainNote?: string;
 }
