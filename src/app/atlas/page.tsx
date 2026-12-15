@@ -5,75 +5,51 @@ import Link from 'next/link';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { InteractiveAtlasMap } from '@/components/atlas/InteractiveAtlasMap';
-import { AcousticSounderInspector } from '@/components/atlas/AcousticSounderInspector';
 import { ExpeditionWaypointPlayer } from '@/components/atlas/ExpeditionWaypointPlayer';
 import { SAMPLE_LOCATIONS, SAMPLE_MARITIME_ROUTES, EXPEDITION_WAYPOINTS } from '@/data/atlas';
 import { AtlasLocation, ExpeditionWaypoint } from '@/data/types';
 import { analytics } from '@/lib/analytics';
 import { UNIVERSE_NAME, PROTAGONIST_NAME, VESSEL_NAME } from '@/config/site';
-import {
-  Compass,
-  Anchor,
-  ShieldAlert,
-  Layers,
-  Navigation,
-  Filter,
-  Search,
-  Waves,
-  Ship,
-  Sparkles,
-  BookOpen,
-  ArrowRight,
-  Gauge
-} from 'lucide-react';
+import { Compass, Anchor, MapPin, ArrowRight } from 'lucide-react';
+
+const CATEGORY_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'port', label: 'Ports' },
+  { id: 'kingdom', label: 'Capitals' },
+  { id: 'trench', label: 'Trenches' },
+  { id: 'beacon', label: 'Beacons' },
+  { id: 'island', label: 'Isles' },
+];
 
 export default function AtlasPage() {
-  const [selectedLocation, setSelectedLocation] = useState<AtlasLocation | null>(SAMPLE_LOCATIONS[0]);
-  const [activeWaypoint, setActiveWaypoint] = useState<ExpeditionWaypoint | null>(EXPEDITION_WAYPOINTS[0]);
+  const [selectedLocation, setSelectedLocation] = useState<AtlasLocation | null>(
+    SAMPLE_LOCATIONS[0]
+  );
+  const [activeWaypoint, setActiveWaypoint] = useState<ExpeditionWaypoint | null>(
+    EXPEDITION_WAYPOINTS[0]
+  );
 
-  // Filtering & Search
   const [filterType, setFilterType] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-
-  // Layer Toggles
   const [showRoutes, setShowRoutes] = useState<boolean>(true);
   const [showBathymetry, setShowBathymetry] = useState<boolean>(true);
   const [showExpedition, setShowExpedition] = useState<boolean>(true);
 
-  // Filter locations based on category and search query
   const filteredLocations = useMemo(() => {
     return SAMPLE_LOCATIONS.filter((loc) => {
-      // Category filter
-      if (filterType !== 'all') {
-        if (filterType === 'port' && loc.type !== 'fortified_port') return false;
-        if (filterType === 'kingdom' && loc.type !== 'kingdom_capital') return false;
-        if (filterType === 'trench' && loc.type !== 'oceanic_trench') return false;
-        if (filterType === 'beacon' && loc.type !== 'ancient_beacon') return false;
-        if (filterType === 'island' && loc.type !== 'wild_island') return false;
-      }
-
-      // Search query filter
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const matchesName = loc.name.toLowerCase().includes(q);
-        const matchesRegion = loc.region.toLowerCase().includes(q);
-        const matchesSummary = loc.summary.toLowerCase().includes(q);
-        return matchesName || matchesRegion || matchesSummary;
-      }
-
+      if (filterType === 'all') return true;
+      if (filterType === 'port') return loc.type === 'fortified_port';
+      if (filterType === 'kingdom') return loc.type === 'kingdom_capital';
+      if (filterType === 'trench') return loc.type === 'oceanic_trench';
+      if (filterType === 'beacon') return loc.type === 'ancient_beacon';
+      if (filterType === 'island') return loc.type === 'wild_island';
       return true;
     });
-  }, [filterType, searchQuery]);
+  }, [filterType]);
 
-  // Handler for selecting a map location
   const handleSelectLocation = (loc: AtlasLocation) => {
     setSelectedLocation(loc);
-
-    // If this location matches an expedition waypoint, sync active waypoint
     const matchingWp = EXPEDITION_WAYPOINTS.find((wp) => wp.locationId === loc.id);
-    if (matchingWp) {
-      setActiveWaypoint(matchingWp);
-    }
+    if (matchingWp) setActiveWaypoint(matchingWp);
 
     analytics.track('atlas_marker_inspected', {
       locationId: loc.id,
@@ -82,15 +58,10 @@ export default function AtlasPage() {
     });
   };
 
-  // Handler for selecting an expedition waypoint from player
   const handleSelectWaypoint = (wp: ExpeditionWaypoint) => {
     setActiveWaypoint(wp);
-
-    // Sync selected location
     const matchingLoc = SAMPLE_LOCATIONS.find((loc) => loc.id === wp.locationId);
-    if (matchingLoc) {
-      setSelectedLocation(matchingLoc);
-    }
+    if (matchingLoc) setSelectedLocation(matchingLoc);
 
     analytics.track('atlas_waypoint_scrubbed', {
       waypointId: wp.id,
@@ -103,133 +74,81 @@ export default function AtlasPage() {
     <main className="min-h-screen flex flex-col bg-lorvia-navy text-lorvia-parchment">
       <Navbar />
 
-      {/* Atlas Header */}
-      <section className="pt-24 sm:pt-28 pb-6 sm:pb-8 bg-gradient-to-b from-lorvia-navyLight/60 via-lorvia-navy to-lorvia-navy border-b border-lorvia-gold/20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      {/* Compact Header & Controls */}
+      <section className="pt-24 pb-5 bg-lorvia-navyDeep/70 border-b border-lorvia-gold/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-lorvia-gold mb-2 tracking-widest uppercase">
-                <Compass className="w-4 h-4 text-lorvia-gold flex-shrink-0" />
-                <span>Interactive World Map &bull; Kingdom of {UNIVERSE_NAME}</span>
-              </div>
-              <h1 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-bold text-lorvia-parchment tracking-tight">
-                The {UNIVERSE_NAME} Maritime Atlas
+              <p className="flex items-center gap-2 text-xs font-mono text-lorvia-gold uppercase tracking-widest mb-1">
+                <Compass className="w-3.5 h-3.5" />
+                <span>World Map &bull; {UNIVERSE_NAME}</span>
+              </p>
+              <h1 className="font-cinzel text-3xl sm:text-4xl font-bold text-lorvia-parchment">
+                The {UNIVERSE_NAME} Atlas
               </h1>
-              <p className="text-sm sm:text-base text-lorvia-parchment/80 mt-2 max-w-2xl font-light leading-relaxed">
-                Explore the charted seas of {UNIVERSE_NAME}. Inspect harbours, deep-sea trenches, and {PROTAGONIST_NAME}’s expedition route aboard <span className="text-lorvia-goldLight font-medium">{VESSEL_NAME}</span>.
+              <p className="text-xs sm:text-sm text-lorvia-parchment/75 mt-1">
+                Explore harbours, trenches, and {PROTAGONIST_NAME}&rsquo;s route aboard{' '}
+                <span className="text-lorvia-goldLight">{VESSEL_NAME}</span>.
               </p>
             </div>
 
-            {/* Cartographic Metrics Bar */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 bg-lorvia-navyDeep/90 p-3 sm:p-4 rounded-xl border border-lorvia-gold/30 shadow-lg">
-              <div className="text-center px-1 sm:px-3">
-                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Locations</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-white">10</span>
-              </div>
-              <div className="text-center px-1 sm:px-3 border-x border-white/10">
-                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Sea Routes</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-lorvia-gold">5</span>
-              </div>
-              <div className="text-center px-1 sm:px-3">
-                <span className="text-[10px] font-mono text-lorvia-parchment/70 uppercase block">Max Depth</span>
-                <span className="text-base sm:text-xl font-bold font-mono text-lorvia-stormlight">1,240 Fth</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Search, Filter Bar, and Layer Toggles */}
-          <div className="mt-6 pt-5 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-
-            {/* Search Input & Category Filters */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
-              {/* Search Box */}
-              <div className="relative min-w-[200px] sm:min-w-[240px]">
-                <Search className="w-4 h-4 text-[#38bdf8] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  type="text"
-                  placeholder="Search harbor, trench, island..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 bg-[#0a2948] border border-sky-400/30 rounded-lg text-xs text-white placeholder-[#BAE6FD]/50 focus:outline-none focus:border-[#38bdf8] focus:ring-1 focus:ring-[#38bdf8]"
-                />
-              </div>
-
-              {/* Category Filter Chips */}
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                {[
-                  { id: 'all', label: 'All' },
-                  { id: 'port', label: 'Ports' },
-                  { id: 'kingdom', label: 'Capitals' },
-                  { id: 'trench', label: 'Trenches' },
-                  { id: 'beacon', label: 'Beacons' },
-                  { id: 'island', label: 'Isles' },
-                ].map(({ id, label }) => (
-                  <button
-                    key={id}
-                    onClick={() => setFilterType(id)}
-                    className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium transition-all flex items-center justify-center touch-manipulation ${filterType === id
-                        ? 'bg-[#38bdf8] text-[#071a2e] font-bold shadow-md shadow-sky-500/20'
-                        : 'bg-[#0a2948] text-[#BAE6FD] hover:text-white border border-sky-400/20 hover:border-sky-400/50'
-                      }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Map Layer Visibility Toggles */}
-            <div className="flex flex-wrap items-center gap-3 text-xs bg-[#0a2948]/80 p-2 sm:p-2.5 rounded-xl border border-sky-400/25">
-              <span className="text-[11px] font-mono text-[#BAE6FD]/70 uppercase hidden sm:inline">
-                Layers:
-              </span>
-
-              <label className="flex items-center gap-1.5 cursor-pointer text-[#BAE6FD] hover:text-white select-none">
+            {/* Layer Toggles */}
+            <div className="flex flex-wrap items-center gap-4 text-xs bg-lorvia-navy/90 px-3.5 py-2 rounded-xl border border-lorvia-gold/25">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={showBathymetry}
                   onChange={(e) => setShowBathymetry(e.target.checked)}
-                  className="rounded border-sky-400/30 bg-[#071a2e] text-[#38bdf8] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
+                  className="rounded border-lorvia-gold/40 bg-lorvia-navyDeep text-lorvia-gold w-3.5 h-3.5"
                 />
-                <span>Bathymetry</span>
+                <span>Depths</span>
               </label>
-
-              <label className="flex items-center gap-1.5 cursor-pointer text-[#BAE6FD] hover:text-white select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={showRoutes}
                   onChange={(e) => setShowRoutes(e.target.checked)}
-                  className="rounded border-sky-400/30 bg-[#071a2e] text-[#38bdf8] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
+                  className="rounded border-lorvia-gold/40 bg-lorvia-navyDeep text-lorvia-gold w-3.5 h-3.5"
                 />
                 <span>Sea Lanes</span>
               </label>
-
-              <label className="flex items-center gap-1.5 cursor-pointer text-[#BAE6FD] hover:text-white select-none">
+              <label className="flex items-center gap-1.5 cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={showExpedition}
                   onChange={(e) => setShowExpedition(e.target.checked)}
-                  className="rounded border-sky-400/30 bg-[#071a2e] text-[#38bdf8] focus:ring-0 focus:ring-offset-0 w-3.5 h-3.5"
+                  className="rounded border-lorvia-gold/40 bg-lorvia-navyDeep text-lorvia-gold w-3.5 h-3.5"
                 />
-                <span className="text-lorvia-goldLight font-medium">{VESSEL_NAME} Route</span>
+                <span className="text-lorvia-goldLight font-medium">{VESSEL_NAME}</span>
               </label>
             </div>
-
           </div>
 
+          {/* Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {CATEGORY_FILTERS.map(({ id, label }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setFilterType(id)}
+                className={`px-3 py-1.5 min-h-[36px] rounded-lg text-xs font-medium transition-colors ${
+                  filterType === id
+                    ? 'bg-lorvia-gold text-lorvia-navy font-bold'
+                    : 'bg-lorvia-navy border border-lorvia-gold/25 text-lorvia-parchment/85 hover:border-lorvia-gold'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Main Atlas Body: Interactive Chart + Sounder Inspector */}
-      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
-
-          {/* Left Column: Interactive Map Canvas + Voyage Scrubber (8 cols) */}
-          <div className="lg:col-span-8 space-y-6">
-
-            {/* The Interactive Pelagic Canvas */}
+      {/* Main Map + Sidebar */}
+      <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Map & Voyage Scrubber (8 cols) */}
+          <div className="lg:col-span-8 space-y-5">
             <InteractiveAtlasMap
               locations={filteredLocations}
               selectedLocation={selectedLocation}
@@ -242,112 +161,80 @@ export default function AtlasPage() {
               onSelectWaypoint={handleSelectWaypoint}
             />
 
-            {/* Expedition Waypoint Scrubber for The Zephyr's Wake */}
             <ExpeditionWaypointPlayer
               waypoints={EXPEDITION_WAYPOINTS}
               activeWaypoint={activeWaypoint}
               onSelectWaypoint={handleSelectWaypoint}
             />
-
           </div>
 
-          {/* Right Column: Acoustic Sounder Inspector + Sector Directory (4 cols) */}
-          <div className="lg:col-span-4 space-y-6">
-
-            {/* The Hydrographic Sounder Inspector */}
-            <AcousticSounderInspector location={selectedLocation} />
-
-            {/* Canonical Sector Directory List */}
-            <div className="parchment-card rounded-2xl p-4 sm:p-5 border border-sky-400/25 bg-[#0a2948]/85 space-y-3">
-              <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                <div className="flex items-center gap-2 text-xs font-mono text-[#38bdf8]">
-                  <Anchor className="w-3.5 h-3.5" />
-                  <span className="uppercase">CHARTED SECTORS ({filteredLocations.length})</span>
+          {/* Crisp Location Summary + Directory (4 cols) */}
+          <div className="lg:col-span-4 space-y-5">
+            {selectedLocation && (
+              <div className="lorvia-card rounded-2xl p-5 space-y-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] font-mono text-lorvia-gold uppercase flex items-center gap-1">
+                      <MapPin className="w-3 h-3" />
+                      <span>{selectedLocation.region}</span>
+                    </p>
+                    <h2 className="font-cinzel text-xl font-bold text-white mt-0.5">
+                      {selectedLocation.name}
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-lorvia-navyDeep border border-lorvia-gold/30 text-lorvia-stormlight flex-shrink-0">
+                    {selectedLocation.danger_rating}
+                  </span>
                 </div>
-                <span className="text-[10px] font-mono text-[#BAE6FD]/60">Select to Pan</span>
-              </div>
 
-              <div className="max-h-[320px] overflow-y-auto space-y-2 pr-1 scrollbar-thin">
+                <p className="text-xs sm:text-sm text-lorvia-parchment/85 leading-relaxed">
+                  {selectedLocation.summary}
+                </p>
+
+                <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs font-mono text-lorvia-parchment/70">
+                  <span>Depth: {selectedLocation.depth_fathoms ?? 0} fathoms</span>
+                  <Link
+                    href="/#visa-to-lorvia"
+                    className="text-lorvia-goldLight hover:underline inline-flex items-center gap-1"
+                  >
+                    <span>Get Visa</span>
+                    <ArrowRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            <div className="lorvia-card rounded-2xl p-4 space-y-2.5">
+              <p className="text-xs font-mono text-lorvia-gold uppercase flex items-center gap-1.5 pb-2 border-b border-white/10">
+                <Anchor className="w-3.5 h-3.5" />
+                <span>Locations ({filteredLocations.length})</span>
+              </p>
+
+              <div className="max-h-[340px] overflow-y-auto space-y-1.5 pr-1">
                 {filteredLocations.map((loc) => {
                   const isSelected = selectedLocation?.id === loc.id;
                   return (
                     <button
                       key={loc.id}
+                      type="button"
                       onClick={() => handleSelectLocation(loc)}
-                      className={`w-full text-left p-2.5 rounded-xl border transition-all flex items-center justify-between gap-3 min-h-[44px] touch-manipulation ${isSelected
-                          ? 'bg-[#071a2e] border-[#38bdf8] text-white shadow-md'
-                          : 'bg-[#071a2e]/60 border-white/10 hover:border-sky-400/40 text-[#BAE6FD]/80 hover:text-white'
-                        }`}
+                      className={`w-full text-left px-3 py-2.5 rounded-xl border transition-colors flex items-center justify-between gap-2 ${
+                        isSelected
+                          ? 'bg-lorvia-navyDeep border-lorvia-gold text-white'
+                          : 'bg-lorvia-navyDeep/50 border-white/10 hover:border-lorvia-gold/40 text-lorvia-parchment/80'
+                      }`}
                     >
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold truncate text-white">
-                          {loc.name}
-                        </div>
-                        <div className="text-[10px] font-mono text-[#BAE6FD]/60 flex items-center gap-2 mt-0.5">
-                          <span>{loc.region}</span>
-                          <span>&bull;</span>
-                          <span>{loc.depth_fathoms || 0} fth</span>
-                        </div>
-                      </div>
-
-                      <span
-                        className={`text-[9px] font-mono px-2 py-0.5 rounded font-bold uppercase flex-shrink-0 ${loc.danger_rating === 'Tranquil'
-                            ? 'bg-emerald-950/80 text-emerald-400'
-                            : loc.danger_rating === 'Navigable'
-                              ? 'bg-sky-950/80 text-[#38bdf8]'
-                              : loc.danger_rating === 'Perilous'
-                                ? 'bg-amber-950/80 text-amber-300'
-                                : 'bg-rose-950/80 text-rose-400'
-                          }`}
-                      >
-                        {loc.danger_rating}
+                      <span className="text-xs font-semibold truncate">{loc.name}</span>
+                      <span className="text-[10px] font-mono text-lorvia-stormlight flex-shrink-0">
+                        {loc.depth_fathoms ?? 0} fth
                       </span>
                     </button>
                   );
                 })}
               </div>
             </div>
-
           </div>
-
         </div>
-
-        {/* Bottom Section: Cross-Canon Integration & Explorer Visa CTA */}
-        <section className="bg-gradient-to-r from-[#0a2948] via-[#0e3863] to-[#0a2948] rounded-2xl p-6 sm:p-8 border border-sky-400/30 shadow-2xl relative overflow-hidden">
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-2 text-center md:text-left">
-              <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-[#38bdf8]">
-                <Ship className="w-4 h-4" />
-                <span>EXPEDITION CHARTER &bull; BOOK ONE COMPANION</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-white">
-                Ready to Cross the Sovereign Meridian?
-              </h2>
-              <p className="text-xs sm:text-sm text-[#BAE6FD]/80 max-w-xl font-light leading-relaxed">
-                Experience {PROTAGONIST_NAME}’s perilous journey first-hand in Book One of the trilogy, or register for an Explorer Visa to unlock classified navigational logbooks.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-              <Link
-                href="/trilogy/book-1"
-                className="w-full sm:w-auto px-5 py-3 rounded-xl bg-[#071a2e] hover:bg-[#072445] border border-sky-400/40 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all min-h-[44px]"
-              >
-                <BookOpen className="w-4 h-4 text-[#38bdf8]" />
-                <span>Read Book One</span>
-              </Link>
-
-              <Link
-                href="/#visa-to-lorvia"
-                className="btn-cinematic-primary w-full sm:w-auto gap-2"
-              >
-                <span>Apply for Explorer Visa</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
       </div>
 
       <Footer />
