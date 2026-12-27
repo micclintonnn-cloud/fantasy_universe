@@ -15,7 +15,7 @@ export const ReadTheStorySection: React.FC = () => {
   return (
     <section
       id="read-the-story"
-      className="relative py-16 sm:py-24 bg-lorvia-navyDeep text-lorvia-parchment border-t border-lorvia-gold/15"
+      className="relative py-16 sm:py-24 bg-lorvia-navyDeep/65 text-lorvia-parchment border-t border-lorvia-gold/20"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">

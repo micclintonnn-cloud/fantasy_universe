@@ -41,7 +41,7 @@ export const ScrollProgressBeacon: React.FC = () => {
       className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent"
     >
       <div
-        className="h-full bg-gradient-to-r from-lorvia-teal via-lorvia-gold to-lorvia-stormlight origin-left transition-transform duration-75"
+        className="h-full bg-gradient-to-r from-lorvia-teal via-lorvia-gold to-lorvia-stormlight shadow-[0_0_12px_rgba(56,226,216,0.85)] origin-left transition-transform duration-75"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

@@ -4,6 +4,7 @@ import './globals.css';
 import { UNIVERSE_NAME, SITE_CONFIG } from '@/config/site';
 import { CookieConsentBanner } from '@/components/legal/CookieConsentBanner';
 import { ScrollProgressBeacon } from '@/components/cinematic/ScrollProgressBeacon';
+import { CinematicAtmosphere } from '@/components/cinematic/CinematicAtmosphere';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -64,8 +65,11 @@ export default function RootLayout({
       className={`dark scroll-smooth ${cinzel.variable} ${cormorant.variable} ${montserrat.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-lorvia-navy text-lorvia-parchment antialiased selection:bg-lorvia-gold selection:text-lorvia-navy font-sans">
+        <CinematicAtmosphere />
         <ScrollProgressBeacon />
-        {children}
+        <div className="relative z-10">
+          {children}
+        </div>
         <CookieConsentBanner />
       </body>
     </html>

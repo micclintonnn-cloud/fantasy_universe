@@ -11,7 +11,7 @@ export const TheMysterySection: React.FC = () => {
   return (
     <section
       id="the-mystery"
-      className="relative py-16 sm:py-24 lg:py-28 bg-lorvia-navyDeep text-lorvia-parchment border-t border-lorvia-gold/20 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-lorvia-navyDeep/65 text-lorvia-parchment border-t border-lorvia-gold/25 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">

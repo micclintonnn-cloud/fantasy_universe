@@ -54,12 +54,12 @@ export const CinematicReveal: React.FC<CinematicRevealProps> = ({
 
   const hiddenTransform =
     direction === 'up'
-      ? 'translate3d(0, 22px, 0)'
+      ? 'translate3d(0, 26px, 0) scale(0.985)'
       : direction === 'left'
-      ? 'translate3d(-22px, 0, 0)'
+      ? 'translate3d(-26px, 0, 0) scale(0.985)'
       : direction === 'right'
-      ? 'translate3d(22px, 0, 0)'
-      : 'translate3d(0, 0, 0)';
+      ? 'translate3d(26px, 0, 0) scale(0.985)'
+      : 'translate3d(0, 0, 0) scale(0.985)';
 
   return (
     <div
@@ -67,8 +67,8 @@ export const CinematicReveal: React.FC<CinematicRevealProps> = ({
       className={className}
       style={{
         opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translate3d(0, 0, 0)' : hiddenTransform,
-        transition: `opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms, transform 700ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
+        transform: isVisible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
+        transition: `opacity 850ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform 850ms cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`,
         willChange: isVisible ? 'auto' : 'opacity, transform',
       }}
     >

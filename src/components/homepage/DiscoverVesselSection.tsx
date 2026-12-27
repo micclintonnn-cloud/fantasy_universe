@@ -11,7 +11,7 @@ export const DiscoverVesselSection: React.FC = () => {
   return (
     <section
       id="stormrunner"
-      className="relative py-16 sm:py-24 lg:py-28 bg-lorvia-navy text-lorvia-parchment border-t border-lorvia-gold/20 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-28 bg-lorvia-navy/55 text-lorvia-parchment border-t border-lorvia-gold/25 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center">

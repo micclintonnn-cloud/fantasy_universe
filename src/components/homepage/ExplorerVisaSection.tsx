@@ -16,6 +16,7 @@ import {
 } from '@/config/site';
 import { analytics } from '@/lib/analytics';
 import { CinematicReveal } from '@/components/cinematic/CinematicReveal';
+import { VisaCardCanvas } from '@/components/visa/VisaCardCanvas';
 
 interface FoundingStats {
   cohortName: string;
@@ -122,9 +123,9 @@ export const ExplorerVisaSection: React.FC = () => {
   return (
     <section
       id="visa-to-lorvia"
-      className="relative py-16 sm:py-24 bg-lorvia-navy text-lorvia-parchment border-t border-lorvia-gold/20"
+      className="relative py-16 sm:py-24 bg-lorvia-navy/55 text-lorvia-parchment border-t border-lorvia-gold/25"
     >
-      <div id="explorer-visa" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div id="explorer-visa" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <CinematicReveal>
           <div className="text-center mb-8 sm:mb-10">
             <p className="text-xs font-mono text-lorvia-gold tracking-widest uppercase mb-2">
@@ -165,15 +166,16 @@ export const ExplorerVisaSection: React.FC = () => {
         </div>
 
         {!application ? (
-          <div className="p-5 sm:p-8 rounded-2xl bg-lorvia-navyDeep border border-lorvia-gold/30 shadow-abyss-depth max-w-xl mx-auto">
-            <div className="mb-6 pb-4 border-b border-lorvia-gold/20 text-center">
-              <p className="font-cinzel text-sm font-bold tracking-widest text-lorvia-gold uppercase">
-                Your Explorer Application
-              </p>
-              <p className="text-xs text-lorvia-parchment/70 mt-1">
-                Required legal acknowledgements are separated from optional communications.
-              </p>
-            </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 p-5 sm:p-8 rounded-2xl bg-lorvia-navyDeep border border-lorvia-gold/30 shadow-abyss-depth">
+              <div className="mb-6 pb-4 border-b border-lorvia-gold/20 text-center">
+                <p className="font-cinzel text-sm font-bold tracking-widest text-lorvia-gold uppercase">
+                  Your Explorer Application
+                </p>
+                <p className="text-xs text-lorvia-parchment/70 mt-1">
+                  Required legal acknowledgements are separated from optional communications.
+                </p>
+              </div>
 
             <form onSubmit={handleRegister} className="space-y-5">
               <div>
@@ -357,6 +359,31 @@ export const ExplorerVisaSection: React.FC = () => {
               </p>
             </form>
           </div>
+
+          {/* Live Ancient Visa Preview */}
+          <div className="lg:col-span-7 space-y-3">
+            <div className="flex items-center justify-between px-1">
+              <p className="text-xs font-mono uppercase tracking-widest text-lorvia-gold">
+                Live Ancient Visa Preview
+              </p>
+              <p className="text-[11px] text-lorvia-parchment/70">
+                Verify your email to mint &amp; download PNG
+              </p>
+            </div>
+            <VisaCardCanvas
+              isPreview
+              visa={{
+                explorerId: 'LOR-PREVIEW-001',
+                foundingNumber: 'FE-00001',
+                visaSerial: 'VISA-LOR-ANCIENT-01',
+                displayName: displayName.trim() || 'Sample Explorer',
+                arrivalPort: SITE_CONFIG.harbourName,
+                issuedOnDisplay: 'Upon Email Verification',
+                status: 'PREVIEW',
+              }}
+            />
+          </div>
+        </div>
         ) : (
           /* Email Verification Sent State */
           <div className="p-6 sm:p-8 rounded-2xl bg-lorvia-navyDeep border-2 border-lorvia-gold/50 shadow-abyss-depth max-w-xl mx-auto text-center space-y-5">

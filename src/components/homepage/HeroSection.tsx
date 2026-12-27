@@ -28,14 +28,22 @@ export const HeroSection: React.FC = () => {
           sizes="100vw"
           className="object-cover object-center opacity-55 animate-ken-burns"
         />
-        {/* Filmic Vignette & Horizon Glow */}
+        {/* Filmic Vignette & Way of Water Bioluminescent Horizon Glow */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-lorvia-navyDeep/85 via-lorvia-navy/55 to-lorvia-navy"
+          className="absolute inset-0 bg-gradient-to-b from-lorvia-navyDeep/80 via-lorvia-navy/45 to-lorvia-navy"
         />
         <div
           aria-hidden="true"
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-radial-gradient from-lorvia-gold/15 via-lorvia-stormlight/5 to-transparent blur-3xl animate-beacon-pulse pointer-events-none"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_20%,rgba(56,226,216,0.18),transparent_70%)] pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[560px] h-[560px] rounded-full bg-radial-gradient from-lorvia-gold/20 via-lorvia-stormlight/10 to-transparent blur-3xl animate-beacon-pulse pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute bottom-10 left-1/4 w-[320px] h-[320px] rounded-full bg-lorvia-stormlight/10 blur-3xl pointer-events-none"
         />
       </div>
 

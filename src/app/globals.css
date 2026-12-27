@@ -3,47 +3,48 @@
 @tailwind utilities;
 
 :root {
-  --lorvia-navy: #0B2339;
-  --lorvia-navy-deep: #071828;
-  --lorvia-gold: #C6A15B;
-  --lorvia-parchment: #EDE2C8;
-  --lorvia-stormlight: #79B8D1;
-  --lorvia-teal: #175B61;
-  --lorvia-charcoal: #293238;
+  --lorvia-navy: #041827;
+  --lorvia-navy-deep: #020C15;
+  --lorvia-gold: #38E2D8;
+  --lorvia-parchment: #E4F6FA;
+  --lorvia-stormlight: #38BDF8;
+  --lorvia-teal: #0D5E6B;
+  --lorvia-charcoal: #1A242B;
   color-scheme: dark;
 }
 
 html,
 body {
-  background-color: #0B2339;
-  color: #EDE2C8;
+  background-color: #041827;
+  color: #E4F6FA;
   overflow-x: hidden;
   background-image:
-    radial-gradient(circle at 50% 0%, rgba(121, 184, 209, 0.14) 0%, transparent 55%),
-    radial-gradient(circle at 85% 25%, rgba(23, 91, 97, 0.22) 0%, transparent 45%),
-    radial-gradient(circle at 15% 75%, rgba(198, 161, 91, 0.08) 0%, transparent 50%),
-    linear-gradient(180deg, #0B2339 0%, #091D30 50%, #071828 100%);
+    radial-gradient(ellipse 80% 50% at 50% -5%, rgba(56, 226, 216, 0.22) 0%, transparent 60%),
+    radial-gradient(circle at 82% 22%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 18% 78%, rgba(20, 184, 166, 0.16) 0%, transparent 50%),
+    radial-gradient(circle at 50% 95%, rgba(99, 102, 241, 0.10) 0%, transparent 45%),
+    linear-gradient(180deg, #041827 0%, #031320 50%, #020C15 100%);
   background-attachment: fixed;
 }
 
-/* Custom Scrollbar */
+/* Custom Bioluminescent Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #071828;
+  background: #020C15;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #175B61;
+  background: #0D5E6B;
   border-radius: 3px;
-  border: 1px solid rgba(198, 161, 91, 0.3);
+  border: 1px solid rgba(56, 226, 216, 0.4);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A15B;
+  background: #38E2D8;
 }
 
 /* Cinematic Keyframes (GPU-composited transform/opacity only) */
@@ -78,6 +79,28 @@ body {
   }
 }
 
+@keyframes causticDrift {
+  0%, 100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.30;
+  }
+  50% {
+    transform: translate3d(-48%, 1.5%, 0) scale(1.04);
+    opacity: 0.44;
+  }
+}
+
+@keyframes moteFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(12px, -28px, 0) scale(1.2);
+    opacity: 0.72;
+  }
+}
+
 .animate-ken-burns {
   animation: cinematicKenBurns 24s ease-in-out infinite alternate;
   will-change: transform;
@@ -92,15 +115,25 @@ body {
   animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Lorvia Primary Gold Button with Subtle Light Sweep */
+.animate-caustic-drift {
+  animation: causticDrift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mote-float {
+  animation: moteFloat 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Way of Water Bioluminescent Primary Button */
 .btn-cinematic-primary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: linear-gradient(135deg, #C6A15B 0%, #DEC083 55%, #C6A15B 100%);
-  color: #0B2339;
+  background: linear-gradient(135deg, #14B8A6 0%, #38E2D8 50%, #38BDF8 100%);
+  color: #02131E;
   font-family: var(--font-montserrat), sans-serif;
   font-weight: 700;
   font-size: 0.8125rem;
@@ -108,8 +141,8 @@ body {
   text-transform: uppercase;
   padding: 0.875rem 1.75rem;
   border-radius: 8px;
-  border: 1px solid #DEC083;
-  box-shadow: 0 4px 20px rgba(198, 161, 91, 0.28);
+  border: 1px solid #7FF6EE;
+  box-shadow: 0 4px 24px rgba(56, 226, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease;
   overflow: hidden;
   max-width: 100%;
@@ -120,7 +153,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
   transform: translate3d(-120%, 0, 0);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -131,25 +164,25 @@ body {
 }
 
 .btn-cinematic-primary:hover {
-  background: linear-gradient(135deg, #DEC083 0%, #EDE2C8 100%);
-  box-shadow: 0 8px 30px rgba(198, 161, 91, 0.48);
+  background: linear-gradient(135deg, #38E2D8 0%, #7FF6EE 55%, #7DD3FC 100%);
+  box-shadow: 0 8px 34px rgba(56, 226, 216, 0.58), 0 0 18px rgba(56, 189, 248, 0.38);
   transform: translate3d(0, -2px, 0);
 }
 
 .btn-cinematic-primary:focus-visible {
-  outline: 2px solid #79B8D1;
+  outline: 2px solid #38BDF8;
   outline-offset: 2px;
 }
 
-/* Lorvia Secondary Button */
+/* Way of Water Secondary Button */
 .btn-cinematic-secondary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: rgba(11, 35, 57, 0.78);
-  color: #EDE2C8;
+  background: rgba(4, 24, 39, 0.78);
+  color: #E4F6FA;
   font-family: var(--font-montserrat), sans-serif;
   font-weight: 600;
   font-size: 0.8125rem;
@@ -157,33 +190,35 @@ body {
   text-transform: uppercase;
   padding: 0.875rem 1.75rem;
   border-radius: 8px;
-  border: 1px solid rgba(198, 161, 91, 0.45);
-  backdrop-filter: blur(10px);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  border: 1px solid rgba(56, 226, 216, 0.45);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.12);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
   max-width: 100%;
   text-align: center;
 }
 
 .btn-cinematic-secondary:hover {
-  background: rgba(23, 91, 97, 0.5);
-  border-color: #C6A15B;
-  color: #DEC083;
+  background: rgba(13, 94, 107, 0.55);
+  border-color: #38E2D8;
+  color: #7FF6EE;
+  box-shadow: 0 0 24px rgba(56, 226, 216, 0.28);
   transform: translate3d(0, -2px, 0);
 }
 
-/* Card & Surface Utilities */
+/* Reef Glass Card & Surface Utilities */
 .sorvia-card,
 .lorvia-card {
-  background: linear-gradient(155deg, rgba(18, 49, 77, 0.72) 0%, rgba(7, 24, 40, 0.90) 100%);
-  border: 1px solid rgba(198, 161, 91, 0.24);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(155deg, rgba(8, 42, 66, 0.72) 0%, rgba(2, 12, 21, 0.90) 100%);
+  border: 1px solid rgba(56, 226, 216, 0.26);
+  backdrop-filter: blur(14px);
   transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   max-width: 100%;
 }
 
 .lorvia-card-interactive:hover {
-  border-color: rgba(198, 161, 91, 0.52);
-  box-shadow: 0 18px 42px -12px rgba(5, 16, 28, 0.9), 0 0 24px rgba(198, 161, 91, 0.12);
+  border-color: rgba(56, 226, 216, 0.62);
+  box-shadow: 0 18px 42px -12px rgba(2, 12, 21, 0.92), 0 0 28px rgba(56, 226, 216, 0.20);
   transform: translate3d(0, -3px, 0);
 }
 
@@ -198,8 +233,8 @@ body {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  background: #C6A15B;
-  color: #0B2339;
+  background: #38E2D8;
+  color: #02131E;
   font-weight: 700;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -208,7 +243,7 @@ body {
 }
 
 .btn-cyan:hover {
-  background: #DEC083;
+  background: #7FF6EE;
 }
 
 /* Respect user reduced-motion preferences */
@@ -219,6 +254,8 @@ body {
   .animate-ken-burns,
   .animate-beacon-pulse,
   .animate-page-enter,
+  .animate-caustic-drift,
+  .animate-mote-float,
   .animate-bounce {
     animation: none !important;
     transform: none !important;

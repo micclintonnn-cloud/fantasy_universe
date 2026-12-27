@@ -9,54 +9,54 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Official Lorvia Brand Palette (Image_005 A010 & Image_007)
+        // Avatar: The Way of Water — Bioluminescent Ocean & Metkayina Reef Palette
         lorvia: {
-          navy: '#0B2339',        // Ocean Navy (Primary Dark Surface)
-          navyDeep: '#071828',    // Deepest Abyssal Navy
-          navyLight: '#12314D',   // Elevated Navy Card Surface
-          gold: '#C6A15B',        // Explorer Gold (Primary Accent)
-          goldLight: '#DEC083',   // Warm Highlight Gold
-          goldDark: '#9E7C3C',    // Burnished Brass Border
-          parchment: '#EDE2C8',   // Ancient Parchment (Light Editorial Surface)
-          parchmentSoft: '#F5EFE0',
-          stormlight: '#79B8D1',  // Stormlight Blue (Secondary Highlight)
-          teal: '#175B61',        // Deep Teal (Maritime Accent)
-          tealLight: '#217A82',
-          charcoal: '#293238',    // Iron Charcoal (Dark Ink on Parchment)
+          navy: '#041827',        // Deep Pandoran Ocean (Primary Dark Surface)
+          navyDeep: '#020C15',    // Abyssal Trench
+          navyLight: '#082A42',   // Reef Lagoon Elevated Surface
+          gold: '#38E2D8',        // Bioluminescent Reef Aqua (Primary Accent)
+          goldLight: '#7FF6EE',   // Luminous Seafoam Highlight
+          goldDark: '#17A2A8',    // Deep Reef Teal Border
+          parchment: '#E4F6FA',   // Sea-Mist Pearl (Primary Light Ink on Ocean)
+          parchmentSoft: '#F0FAFC',
+          stormlight: '#38BDF8',  // Bioluminescent Sky Cyan (Secondary Highlight)
+          teal: '#0D5E6B',        // Metkayina Lagoon Teal
+          tealLight: '#14B8A6',
+          charcoal: '#1A242B',    // Deep Ink (for light surfaces)
         },
-        // Harmonised legacy `sorvia` tokens mapped to Lorvia palette for existing subpages
+        // Harmonised legacy `sorvia` tokens mapped to Way of Water palette
         sorvia: {
-          abyssBlack: '#0B2339',
-          deepOcean: '#0F2E49',
-          midnightNavy: '#133A5A',
-          oceanBlue: '#175B61',
-          border: '#1F496B',
+          abyssBlack: '#020C15',
+          deepOcean: '#041827',
+          midnightNavy: '#082A42',
+          oceanBlue: '#0D5E6B',
+          border: '#164E63',
           sky: {
-            DEFAULT: '#79B8D1',
-            light: '#A5D3E6',
-            deep: '#0F2E49',
-            vibrant: '#175B61',
-            glow: 'rgba(121, 184, 209, 0.30)',
+            DEFAULT: '#38BDF8',
+            light: '#7DD3FC',
+            deep: '#041827',
+            vibrant: '#0D5E6B',
+            glow: 'rgba(56, 189, 248, 0.35)',
           },
           cyan: {
-            DEFAULT: '#C6A15B',
-            light: '#DEC083',
-            dark: '#9E7C3C',
-            glow: 'rgba(198, 161, 91, 0.30)',
+            DEFAULT: '#38E2D8',
+            light: '#7FF6EE',
+            dark: '#17A2A8',
+            glow: 'rgba(56, 226, 216, 0.35)',
           },
           teal: {
-            DEFAULT: '#175B61',
-            light: '#217A82',
-            dark: '#0E3F44',
+            DEFAULT: '#0D5E6B',
+            light: '#14B8A6',
+            dark: '#083D47',
           },
           blue: {
-            DEFAULT: '#79B8D1',
-            light: '#A5D3E6',
-            dark: '#175B61',
+            DEFAULT: '#38BDF8',
+            light: '#7DD3FC',
+            dark: '#0D5E6B',
           },
-          pearl: '#EDE2C8',
-          silver: '#CBDCE6',
-          gold: '#C6A15B',
+          pearl: '#E4F6FA',
+          silver: '#BAE6FD',
+          gold: '#E2C178',
         },
       },
       fontFamily: {
@@ -67,14 +67,14 @@ const config: Config = {
         mono: ['var(--font-ibm-plex-mono)', 'ui-monospace', 'monospace'],
       },
       backgroundImage: {
-        'abyss-gradient': 'linear-gradient(180deg, #0B2339 0%, #0F2E49 50%, #071828 100%)',
-        'ocean-radial': 'radial-gradient(ellipse 90% 70% at 50% 0%, rgba(121, 184, 209, 0.16) 0%, #0B2339 60%, #071828 100%)',
-        'gold-shimmer': 'linear-gradient(135deg, #C6A15B 0%, #DEC083 50%, #9E7C3C 100%)',
+        'abyss-gradient': 'linear-gradient(180deg, #041827 0%, #072A40 50%, #020C15 100%)',
+        'ocean-radial': 'radial-gradient(ellipse 90% 70% at 50% 0%, rgba(56, 226, 216, 0.20) 0%, #041827 60%, #020C15 100%)',
+        'gold-shimmer': 'linear-gradient(135deg, #2DD4BF 0%, #38BDF8 50%, #14B8A6 100%)',
       },
       boxShadow: {
-        'gold-glow': '0 0 28px rgba(198, 161, 91, 0.28)',
-        'storm-glow': '0 0 28px rgba(121, 184, 209, 0.22)',
-        'abyss-depth': '0 24px 56px -14px rgba(5, 16, 28, 0.85)',
+        'gold-glow': '0 0 32px rgba(56, 226, 216, 0.32)',
+        'storm-glow': '0 0 32px rgba(56, 189, 248, 0.28)',
+        'abyss-depth': '0 24px 56px -14px rgba(2, 12, 21, 0.90)',
       },
       letterSpacing: {
         widest: '0.22em',
