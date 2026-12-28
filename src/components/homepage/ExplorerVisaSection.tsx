@@ -8,6 +8,8 @@ import {
   ArrowRight,
   Users,
   ShieldCheck,
+  Search,
+  Download,
 } from 'lucide-react';
 import {
   UNIVERSE_NAME,
@@ -16,7 +18,7 @@ import {
 } from '@/config/site';
 import { analytics } from '@/lib/analytics';
 import { CinematicReveal } from '@/components/cinematic/CinematicReveal';
-import { VisaCardCanvas } from '@/components/visa/VisaCardCanvas';
+import { VisaCardCanvas, type VisaCardData } from '@/components/visa/VisaCardCanvas';
 
 interface FoundingStats {
   cohortName: string;
@@ -54,6 +56,13 @@ export const ExplorerVisaSection: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [application, setApplication] = useState<ApplicationResponse | null>(null);
+
+  // Redownload existing visa state
+  const [mode, setMode] = useState<'apply' | 'redownload'>('apply');
+  const [lookupInput, setLookupInput] = useState('');
+  const [isLookingUp, setIsLookingUp] = useState(false);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [retrievedVisa, setRetrievedVisa] = useState<VisaCardData | null>(null);
 
   useEffect(() => {
     fetch('/api/stats/founding', { cache: 'no-store' })
@@ -120,6 +129,39 @@ export const ExplorerVisaSection: React.FC = () => {
     setErrorMessage(null);
   };
 
+  const handleLookupVisa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const val = lookupInput.trim();
+    if (!val) return;
+    setLookupError(null);
+    setIsLookingUp(true);
+    try {
+      const param = val.includes('@')
+        ? `email=${encodeURIComponent(val)}`
+        : `explorerId=${encodeURIComponent(val)}`;
+      const res = await fetch(`/api/explorer/me?${param}`);
+      const data = await res.json();
+      if (!res.ok || !data.explorer) {
+        setLookupError(data.error || 'No verified Explorer Visa found for that ID or email.');
+        setRetrievedVisa(null);
+      } else {
+        setRetrievedVisa({
+          explorerId: data.explorer.explorerId,
+          foundingNumber: data.explorer.foundingNumber,
+          visaSerial: data.explorer.visaSerial,
+          displayName: data.explorer.displayName,
+          arrivalPort: data.explorer.arrivalPort,
+          issuedOnDisplay: data.explorer.issuedOnDisplay,
+          status: data.explorer.status,
+        });
+      }
+    } catch {
+      setLookupError('Network error while looking up your Explorer Visa.');
+    } finally {
+      setIsLookingUp(false);
+    }
+  };
+
   return (
     <section
       id="visa-to-lorvia"
@@ -168,14 +210,101 @@ export const ExplorerVisaSection: React.FC = () => {
         {!application ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5 p-5 sm:p-8 rounded-2xl bg-lorvia-navyDeep border border-lorvia-gold/30 shadow-abyss-depth">
-              <div className="mb-6 pb-4 border-b border-lorvia-gold/20 text-center">
-                <p className="font-cinzel text-sm font-bold tracking-widest text-lorvia-gold uppercase">
-                  Your Explorer Application
-                </p>
-                <p className="text-xs text-lorvia-parchment/70 mt-1">
-                  Required legal acknowledgements are separated from optional communications.
-                </p>
+              {/* Mode Toggle: New Application vs Redownload Existing Visa */}
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-lorvia-navy border border-lorvia-gold/25 mb-6">
+                <button
+                  type="button"
+                  onClick={() => setMode('apply')}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
+                    mode === 'apply'
+                      ? 'bg-lorvia-gold text-lorvia-navyDeep shadow'
+                      : 'text-lorvia-parchment/80 hover:text-white'
+                  }`}
+                >
+                  Apply for Visa
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('redownload')}
+                  className={`py-2 px-3 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all inline-flex items-center justify-center gap-1.5 ${
+                    mode === 'redownload'
+                      ? 'bg-lorvia-gold text-lorvia-navyDeep shadow'
+                      : 'text-lorvia-parchment/80 hover:text-white'
+                  }`}
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Redownload Visa</span>
+                </button>
               </div>
+
+              {mode === 'redownload' ? (
+                <div className="space-y-5">
+                  <div className="pb-4 border-b border-lorvia-gold/20 text-center">
+                    <p className="font-cinzel text-sm font-bold tracking-widest text-lorvia-gold uppercase">
+                      Redownload Your Explorer Visa
+                    </p>
+                    <p className="text-xs text-lorvia-parchment/75 mt-1">
+                      Already verified? Enter your Explorer ID or Email Address to retrieve and redownload your Visa PNG.
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleLookupVisa} className="space-y-4">
+                    <div>
+                      <label
+                        htmlFor="visa-lookup-input"
+                        className="block text-xs font-semibold text-lorvia-parchment mb-1.5"
+                      >
+                        Explorer ID or Email Address
+                      </label>
+                      <input
+                        id="visa-lookup-input"
+                        type="text"
+                        value={lookupInput}
+                        onChange={(e) => setLookupInput(e.target.value)}
+                        placeholder="LOR-2026-00001 or explorer@example.com"
+                        required
+                        className="w-full px-4 py-3 min-h-[44px] rounded-lg bg-lorvia-navy border border-lorvia-gold/35 text-white placeholder-lorvia-parchment/40 focus:outline-none focus:border-lorvia-gold text-sm"
+                      />
+                    </div>
+
+                    {lookupError && (
+                      <div
+                        role="alert"
+                        className="p-3 rounded-lg bg-amber-950/60 border border-amber-400/40 text-xs text-amber-200"
+                      >
+                        {lookupError}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isLookingUp}
+                      className="btn-cinematic-primary w-full gap-2 disabled:opacity-60"
+                    >
+                      <Search className="w-4 h-4" />
+                      <span>{isLookingUp ? 'Retrieving Visa...' : 'Find & Redownload Visa'}</span>
+                    </button>
+                  </form>
+
+                  <div className="pt-3 border-t border-white/10 text-center">
+                    <Link
+                      href="/guild"
+                      className="text-xs text-lorvia-stormlight hover:text-lorvia-goldLight underline"
+                    >
+                      Or open the Explorers Guild Portal &rarr;
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-6 pb-4 border-b border-lorvia-gold/20 text-center">
+                    <p className="font-cinzel text-sm font-bold tracking-widest text-lorvia-gold uppercase">
+                      Your Explorer Application
+                    </p>
+                    <p className="text-xs text-lorvia-parchment/70 mt-1">
+                      Required legal acknowledgements are separated from optional communications.
+                    </p>
+                  </div>
 
             <form onSubmit={handleRegister} className="space-y-5">
               <div>
@@ -358,30 +487,48 @@ export const ExplorerVisaSection: React.FC = () => {
                 {FICTIONAL_COLLECTIBLE_DISCLAIMER}
               </p>
             </form>
+                </>
+              )}
           </div>
 
-          {/* Live Ancient Visa Preview */}
+          {/* Live Ancient Visa Preview / Retrieved Visa for Redownload */}
           <div className="lg:col-span-7 space-y-3">
-            <div className="flex items-center justify-between px-1">
-              <p className="text-xs font-mono uppercase tracking-widest text-lorvia-gold">
-                Live Ancient Visa Preview
-              </p>
-              <p className="text-[11px] text-lorvia-parchment/70">
-                Verify your email to mint &amp; download PNG
-              </p>
-            </div>
-            <VisaCardCanvas
-              isPreview
-              visa={{
-                explorerId: 'LOR-PREVIEW-001',
-                foundingNumber: 'FE-00001',
-                visaSerial: 'VISA-LOR-ANCIENT-01',
-                displayName: displayName.trim() || 'Sample Explorer',
-                arrivalPort: SITE_CONFIG.harbourName,
-                issuedOnDisplay: 'Upon Email Verification',
-                status: 'PREVIEW',
-              }}
-            />
+            {mode === 'redownload' && retrievedVisa ? (
+              <>
+                <div className="flex items-center justify-between px-1">
+                  <p className="text-xs font-mono uppercase tracking-widest text-lorvia-gold">
+                    Verified Explorer Visa
+                  </p>
+                  <p className="text-[11px] text-lorvia-stormlight">
+                    Ready to download or redownload
+                  </p>
+                </div>
+                <VisaCardCanvas visa={retrievedVisa} />
+              </>
+            ) : (
+              <>
+                <div className="flex items-center justify-between px-1">
+                  <p className="text-xs font-mono uppercase tracking-widest text-lorvia-gold">
+                    Live Ancient Visa Preview
+                  </p>
+                  <p className="text-[11px] text-lorvia-parchment/70">
+                    Verify your email to mint &amp; download PNG
+                  </p>
+                </div>
+                <VisaCardCanvas
+                  isPreview
+                  visa={{
+                    explorerId: 'LOR-PREVIEW-001',
+                    foundingNumber: 'FE-00001',
+                    visaSerial: 'VISA-LOR-ANCIENT-01',
+                    displayName: displayName.trim() || 'Sample Explorer',
+                    arrivalPort: SITE_CONFIG.harbourName,
+                    issuedOnDisplay: 'Upon Email Verification',
+                    status: 'PREVIEW',
+                  }}
+                />
+              </>
+            )}
           </div>
         </div>
         ) : (
